@@ -18,7 +18,7 @@ export const auth = (...roles: UserRole[]) => {
       ) as IJwtPayloadType;
       const userData = await prisma.user.findUnique({
         select: { email: true, name: true, role: true, status: true },
-        where: { email: decodedUser.email },
+        where: { email: decodedUser.email, isDeleted: false },
       });
       if (!userData) {
         throw Error("User not found");
