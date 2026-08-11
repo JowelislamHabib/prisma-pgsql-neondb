@@ -23,7 +23,7 @@ const signup = async (user: IUserPayload) => {
 const login = async (userData: IUserLoginPayload) => {
   // check if the user existing
   const user = await prisma.user.findUnique({
-    where: { email: userData.email },
+    where: { email: userData.email, isDeleted: false },
   });
 
   const verifyPass = await bcrypt.compare(
@@ -52,13 +52,15 @@ const login = async (userData: IUserLoginPayload) => {
 };
 
 const getAllUser = async () => {
-  const allUser = await prisma.user.findMany();
+  const allUser = await prisma.user.findMany({
+    where: { isDeleted: false },
+  });
   return allUser;
 };
 
 const getSingleUser = async (id: string) => {
   const singleUser = await prisma.user.findUnique({
-    where: { id },
+    where: { id, isDeleted: false },
   });
   if (!singleUser) throw new Error("User Not Found");
   return singleUser;
@@ -79,8 +81,9 @@ const updateSingleUser = async (
 };
 
 const deleteSingleUser = async (id: string) => {
-  const deleteUser = await prisma.user.delete({
+  const deleteUser = await prisma.user.update({
     where: { id: id },
+    data: { isDeleted: true },
   });
 
   if (!deleteUser) throw Error("User delete failed");
