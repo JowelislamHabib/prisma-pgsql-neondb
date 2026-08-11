@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "prisma generate && tsc",
+    "start": "node dist/server.js",
     "migrate": "prisma migrate dev",
     "generate": "prisma generate"
   },
   "keywords": [],
-  "type": "module",
+  "type": "commonjs",
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
