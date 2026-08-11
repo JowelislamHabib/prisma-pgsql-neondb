@@ -16,12 +16,10 @@ export const auth = (...roles: UserRole[]) => {
         token,
         process.env.JWT_SECRET as string,
       ) as jwtPayloadType;
-
       const userData = await prisma.user.findUnique({
         select: { email: true, name: true, role: true, status: true },
         where: { email: decodedUser.email },
       });
-
       if (!userData) {
         throw Error("User not found");
       }
@@ -31,6 +29,8 @@ export const auth = (...roles: UserRole[]) => {
       if (roles.length && !roles.includes(decodedUser.role)) {
         throw new Error("You do not have permission to access this resource");
       }
+      req.user = decodedUser;
+      // console.log("User authenticated:", req.user);
       next();
     } catch (error: any) {
       res.json({

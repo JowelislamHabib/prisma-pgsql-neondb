@@ -9,6 +9,6 @@ const router = Router();
 
 router.post("/signup", userController.signup);
 router.post("/login", userController.login);
-router.get("/", auth(UserRole.CUSTOMER), userController.getAllUser);
+router.get("/", auth(UserRole.ADMIN), userController.getAllUser);
 
 export const userRoute = router;
