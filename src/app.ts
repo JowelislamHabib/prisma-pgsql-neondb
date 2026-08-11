@@ -20,3 +20,5 @@ app.use(`${apiVersion}/categories`, categoryRoute);
 app.use(`${apiVersion}/products`, productRoute);
 app.use(`${apiVersion}/orders`, orderRoute);
 app.use(`${apiVersion}/reviews`, reviewRoute);
+
+export default app;
