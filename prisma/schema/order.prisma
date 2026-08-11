@@ -1,0 +1,33 @@
+model Order {
+    id         String      @id @default(cuid()) @map("id")
+    userId     String      @map("user_id")
+    user       User        @relation(fields: [userId], references: [id])
+    status     OrderStatus @default(PENDING) @map("status")
+    totalPrice Float       @map("total_price")
+    isDeleted  Boolean     @default(false) @map("is_deleted")
+    items      OrderItem[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@index([userId])
+    @@index([status])
+    @@index([isDeleted])
+    @@map("orders")
+}
+
+model OrderItem {
+    id        String  @id @default(cuid()) @map("id")
+    orderId   String  @map("order_id")
+    order     Order   @relation(fields: [orderId], references: [id])
+    productId String  @map("product_id")
+    product   Product @relation(fields: [productId], references: [id])
+    quantity  Int     @default(1) @map("quantity")
+    price     Float   @map("price")
+    isDeleted Boolean @default(false) @map("is_deleted")
+
+    @@unique([orderId, productId])
+    @@index([productId])
+    @@index([isDeleted])
+    @@map("order_items")
+}

@@ -1,0 +1,14 @@
+model Category {
+    id        String    @id @default(cuid()) @map("id")
+    name      String    @unique @map("name")
+    image     String?   @map("image")
+    isDeleted Boolean   @default(false) @map("is_deleted")
+    products  Product[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@index([name])
+    @@index([isDeleted])
+    @@map("categories")
+}

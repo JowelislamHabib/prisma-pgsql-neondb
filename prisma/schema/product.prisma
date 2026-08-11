@@ -1,0 +1,20 @@
+model Product {
+    id          String      @id @default(cuid()) @map("id")
+    name        String      @map("name")
+    description String?     @map("description")
+    price       Float       @map("price")
+    stock       Int         @default(0) @map("stock")
+    image       String?     @map("image")
+    categoryId  String      @map("category_id")
+    category    Category    @relation(fields: [categoryId], references: [id])
+    isDeleted   Boolean     @default(false) @map("is_deleted")
+    reviews     Review[]
+    orderItems  OrderItem[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@index([categoryId])
+    @@index([isDeleted])
+    @@map("products")
+}

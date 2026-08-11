@@ -1,15 +1,22 @@
 model User {
-    id      String     @id @default(cuid())
-    email   String     @unique
-    password String
-    name    String
-    image   String?
-    address String?
-    phone   String?
-    status  UserStatus @default(INACTIVE)
-    role    UserRole   @default(CUSTOMER)
-    
+    id        String     @id @default(cuid()) @map("id")
+    email     String     @unique @map("email")
+    password  String     @map("password")
+    name      String     @map("name")
+    image     String?    @map("image")
+    address   String?    @map("address")
+    phone     String?    @map("phone")
+    status    UserStatus @default(INACTIVE) @map("status")
+    role      UserRole   @default(CUSTOMER) @map("role")
+    isDeleted Boolean    @default(false) @map("is_deleted")
+    orders    Order[]
+    reviews   Review[]
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@index([role])
+    @@index([status])
+    @@index([isDeleted])
+    @@map("users")
 }
