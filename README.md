@@ -26,6 +26,7 @@ Every response is JSON of the form:
 ### Authentication
 
 - Login sets an **httpOnly cookie** `accessToken=<jwt>` (1-day expiry). All authenticated endpoints read the token from the `Cookie` header: `Cookie: accessToken=<jwt>`.
+- Logout (`POST /users/logout`) clears that cookie — public, no body.
 - Roles: `ADMIN` and `CUSTOMER`. Signup always creates a `CUSTOMER`; there is no endpoint to change roles (set `role = "ADMIN"` directly in the DB).
 - The auth middleware rejects missing/invalid tokens and users with `status = "SUSPENDED"`.
 - Unauthorized access returns body `{"status": 500, "message": "You do not have permission to access this resource"}`.
@@ -44,6 +45,7 @@ All `DELETE` handlers set `isDeleted: true` (never a hard delete). Reads always 
 |--------|-----------|----------------|----------------------------------------------------------------------|---------|
 | POST   | `/signup` | Public         | `{ name, email, password }`                                          | Created user (`status: 201`) |
 | POST   | `/login`  | Public         | `{ email, password }`                                                | `{ accessToken, user }` + sets `accessToken` cookie |
+| POST   | `/logout` | Public         | —                                                                    | Clears the `accessToken` cookie |
 | GET    | `/`       | ADMIN          | —                                                                    | All users |
 | GET    | `/:id`    | ADMIN          | —                                                                    | One user |
 | PATCH  | `/:id`    | CUSTOMER/ADMIN | `{ name?, image?, address?, phone? }`                                | Updated user |
