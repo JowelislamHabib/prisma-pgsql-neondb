@@ -16,5 +16,6 @@ router.patch(
   auth(UserRole.CUSTOMER, UserRole.ADMIN),
   userController.updateSingleUser,
 );
+router.delete("/:id", auth(UserRole.ADMIN), userController.deleteSingleUser);
 
 export const userRoute = router;

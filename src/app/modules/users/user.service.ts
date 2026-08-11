@@ -78,10 +78,21 @@ const updateSingleUser = async (
   return updateUser;
 };
 
+const deleteSingleUser = async (id: string) => {
+  const deleteUser = await prisma.user.delete({
+    where: { id: id },
+  });
+
+  if (!deleteUser) throw Error("User delete failed");
+
+  return deleteUser;
+};
+
 export const userService = {
   signup,
   login,
   getAllUser,
   getSingleUser,
   updateSingleUser,
+  deleteSingleUser,
 };
