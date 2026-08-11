@@ -55,5 +55,12 @@ const getAllUser = async () => {
   const allUser = await prisma.user.findMany();
   return allUser;
 };
+const getSingleUser = async (id: string) => {
+  const singleUser = await prisma.user.findUnique({
+    where: { id },
+  });
+  if (!singleUser) throw new Error("User Not Found");
+  return singleUser;
+};
 
-export const userService = { signup, login, getAllUser };
+export const userService = { signup, login, getAllUser, getSingleUser };

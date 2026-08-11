@@ -8,7 +8,7 @@ export const auth = (...roles: UserRole[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
       const token = req.headers.cookie?.slice(12);
-      console.log(token);
+      // console.log(token);
       if (!token) {
         throw Error("Token not found");
       }

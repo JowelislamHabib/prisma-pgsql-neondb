@@ -63,4 +63,22 @@ const getAllUser = async (req: Request, res: Response) => {
   }
 };
 
-export const userController = { signup, login, getAllUser };
+const getSingleUser = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id as string;
+    const result = await userService.getSingleUser(id);
+
+    res.json({
+      status: 200,
+      message: "User retrived successfully",
+      data: result,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      status: 500,
+      message: error.message,
+    });
+  }
+};
+
+export const userController = { signup, login, getAllUser, getSingleUser };
