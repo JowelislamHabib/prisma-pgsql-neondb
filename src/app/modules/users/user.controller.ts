@@ -117,10 +117,25 @@ const deleteSingleUser = async (req: Request, res: Response) => {
     });
   }
 };
+const logout = async (req: Request, res: Response) => {
+  try {
+    res.clearCookie("accessToken");
+    res.json({
+      status: 200,
+      message: "User logged out successfully",
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      status: 500,
+      message: error.message,
+    });
+  }
+};
 
 export const userController = {
   signup,
   login,
+  logout,
   getAllUser,
   getSingleUser,
   updateSingleUser,
