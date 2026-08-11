@@ -1,11 +1,11 @@
 import type { Request, Response } from "express";
 import { userService } from "./user.service";
-import type { userPayload } from "./user.interface";
+import type { IUserPayload, IUserUpdatePayload } from "./user.interface";
 
 const signup = async (req: Request, res: Response) => {
   try {
     // retrieve the payload from the user/client request
-    const userData: userPayload = req.body;
+    const userData: IUserPayload = req.body;
 
     //   sending the payload to the service layer to create a new user in the database
     const result = await userService.signup(userData);
@@ -81,4 +81,29 @@ const getSingleUser = async (req: Request, res: Response) => {
   }
 };
 
-export const userController = { signup, login, getAllUser, getSingleUser };
+const updateSingleUser = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id as string;
+    const userPayload = req.body as IUserUpdatePayload;
+    const result = await userService.updateSingleUser(id, userPayload);
+
+    res.json({
+      status: 200,
+      message: "User updated successfully",
+      data: result,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      status: 500,
+      message: error.message,
+    });
+  }
+};
+
+export const userController = {
+  signup,
+  login,
+  getAllUser,
+  getSingleUser,
+  updateSingleUser,
+};

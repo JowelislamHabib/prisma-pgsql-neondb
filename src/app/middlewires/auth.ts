@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { prisma } from "../lib/prisma";
-import type { jwtPayloadType } from "../modules/users/user.interface";
+import type { IJwtPayloadType } from "../modules/users/user.interface";
 import type { UserRole } from "../../generated/prisma/enums";
 
 export const auth = (...roles: UserRole[]) => {
@@ -15,7 +15,7 @@ export const auth = (...roles: UserRole[]) => {
       const decodedUser = jwt.verify(
         token,
         process.env.JWT_SECRET as string,
-      ) as jwtPayloadType;
+      ) as IJwtPayloadType;
       const userData = await prisma.user.findUnique({
         select: { email: true, name: true, role: true, status: true },
         where: { email: decodedUser.email },
