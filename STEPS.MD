@@ -25,7 +25,7 @@ pnpm add -D typescript @types/express @types/cors @types/node tsx prisma
 Generate the default TypeScript configuration file:
 
 ```bash
-npx tsc --init
+pnpm dlx tsc --init
 
 ```
 
